@@ -2,6 +2,8 @@
 
 An original creature-collecting RPG in the classic Pokémon mold, presented in an HD-2D pixel style. Creatures are called **Kith**. The owner is Derek. This repo holds the playable Chapter One build (Hearthmoss Village, Route 1, Route 2 and a first pass of Cindervale City) and everything needed to keep building.
 
+**Start every session by reading `STATUS.md`** in the repo root: what was just done, what is waiting on Derek and what comes next. **End every session by updating it** and committing it with the work, so the next computer or chat can pick up where this one stopped.
+
 **New to the project? Read `docs/HANDOFF.md` next.** It covers the current state, what is verified and what is not, Derek's decisions, open questions, the story canon digest and the gotchas. `docs/KITH_ROSTER.md` is the creature plan.
 
 ## Commands

@@ -6,6 +6,8 @@ Written 24 November 2026 for Claude Code, which takes over development from here
 
 ---
 
+> **For where work stopped most recently, read `STATUS.md` in the repo root first.** This handoff is the deeper reference; `STATUS.md` is the short running record that is updated every session.
+
 ## 1. The project in one page
 
 Wildbound is an original creature-collecting RPG in the classic Pokémon mold, presented in an HD-2D style: pixel sprites in a lit world with depth blur, parallax and particles. Creatures are called **Kith**. The region is the **Calder Reach**. The target is a full-length game: eight gyms, an Elite Four, a strong rival, seven organizations, 180 Kith, about 50 hours of main story.
