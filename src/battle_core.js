@@ -90,7 +90,7 @@ const S={zap:()=>{noise(.16,6000,2500,.2,'highpass');tone(1800,300,.14,.08,'squa
 
 /* ---------- canvas & clock ---------- */
 const cv=$('cv'),cx=cv.getContext('2d');
-let W=0,H=0,PX=3,DPR=1,HY=0,clk=0,tscale=1,last=0,arena=null,arenaName='glade';
+let W=0,H=0,PX=3,DPR=1,HY=0,clk=0,tscale=1,SPD=1,last=0,arena=null,arenaName='glade';
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c};
 const sprites={};
 const one=src=>new Promise(res=>{const im=new Image();im.onload=()=>{const c=mk(im.width,im.height);c.getContext('2d').drawImage(im,0,0);res({l:c,r:c,w:im.width,h:im.height})};im.src=src});
@@ -99,7 +99,7 @@ const timers=[],tweens=[];
 const wait=ms=>new Promise(r=>timers.push({t:clk+ms,r}));
 const E={out:t=>1-(1-t)*(1-t),in:t=>t*t,io:t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,back:t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},lin:t=>t};
 function tween(o,props,ms,ease=E.out){return new Promise(r=>{const from={};for(const k in props)from[k]=o[k];tweens.push({o,from,props,t0:clk,ms,ease,r})})}
-function tick(dt){clk+=dt*tscale;for(let i=timers.length-1;i>=0;i--)if(timers[i].t<=clk){const r=timers[i].r;timers.splice(i,1);r()}
+function tick(dt){clk+=dt*tscale*SPD;for(let i=timers.length-1;i>=0;i--)if(timers[i].t<=clk){const r=timers[i].r;timers.splice(i,1);r()}
  for(let i=tweens.length-1;i>=0;i--){const w=tweens[i],t=clamp((clk-w.t0)/w.ms,0,1),e=w.ease(t);for(const k in w.props)w.o[k]=lerp(w.from[k],w.props[k],e);if(t>=1){tweens.splice(i,1);w.r()}}}
 
 /* ---------- particles / fx / lights ---------- */
@@ -245,7 +245,7 @@ function drawFx(c,front){let any=false;const lw=Math.ceil(W/PX),lh=Math.ceil(H/P
   if(f.pix){if(!any){if(low.width!==lw||low.height!==lh){low.width=lw;low.height=lh}lowx.setTransform(1,0,0,1,0,0);lowx.clearRect(0,0,lw,lh);any=true}lowx.save();lowx.setTransform(1/PX,0,0,1/PX,0,0);f.draw(lowx,t);lowx.restore();continue}
   c.save();f.draw(c,t);c.restore();c.globalAlpha=1;c.globalCompositeOperation='source-over'}
  if(any){c.imageSmoothingEnabled=false;c.drawImage(low,0,0,lw*PX,lh*PX)}}
-function drawParts(c,dt,front){const d=dt*tscale;for(let i=parts.length-1;i>=0;i--){const p=parts[i];if(!!p.front!==front)continue;p.age+=d;if(p.age>=p.life){parts.splice(i,1);continue}
+function drawParts(c,dt,front){const d=dt*tscale*SPD;for(let i=parts.length-1;i>=0;i--){const p=parts[i];if(!!p.front!==front)continue;p.age+=d;if(p.age>=p.life){parts.splice(i,1);continue}
   const t=p.age/p.life;p.vy+=p.g*d;if(p.drag){const k=Math.pow(1-p.drag,d);p.vx*=k;p.vy*=k}p.x+=p.vx*d+(p.wob?Math.sin(p.age/300+p.life)*PX*.03*d/16:0);p.y+=p.vy*d;p.rot+=p.vr*d;
   if(p.home){const hx=p.home.x-p.x,hy=p.home.y-p.y,dd=Math.hypot(hx,hy)||1,a=p.home.f*d;p.vx+=hx/dd*a;p.vy+=hy/dd*a;if(dd<PX*5){parts.splice(i,1);continue}}
   let a=p.a*(p.fade?Math.sin(t*Math.PI):t<.7?1:1-(t-.7)/.3);if(p.blink)a*=.5+.5*Math.sin(p.age/180);const sz=p.size1!=null?lerp(p.size,p.size1,t):p.size;

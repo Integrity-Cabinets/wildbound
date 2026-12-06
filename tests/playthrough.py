@@ -2,14 +2,22 @@
 
     python3 tests/playthrough.py desk  [foxfern|kindlit|ottide]    # 1280x720, keyboard
     python3 tests/playthrough.py phone [foxfern|kindlit|ottide]    # 390x844, touch controls
+    python3 tests/playthrough.py desk foxfern --solo              # difficulty check: starter only, no grinding
 
 Plays from the title screen through Hearthmoss, Route 1 and Route 2 to Cindervale City and the
 End of Chapter One card, opens every menu, saves, reloads and continues. It reads state through window.WB only to decide what to press; it never warps or edits
 state. Battles are random, so turn counts differ between runs.
 
+The bot plays like a patient player, because one Kith cannot carry Chapter One: it catches two more
+Kith on Route 1, trains whichever is weakest in the tall grass (moving it to the front from the
+menu, then switching to a stronger Kith so both share the XP), rests with June or Farmer Dell, picks
+the Kith with the best type matchup against each trainer's Kith, and grinds more after a loss.
+Grinding battles run at six times speed through Battle.setSpeed; nothing else is sped up.
+
 Writes a log, a JSON report and screenshots to tests/shots/playthrough/ (git-ignored).
 Exits 1 if the run stops early, the page logs an error, or suspicious text ("undefined", "NaN") appears.
-Needs: pip install playwright, then playwright install chromium. Takes about eight minutes.
+Needs: pip install playwright, then playwright install chromium. Takes about twenty minutes.
+Fails if any Chapter One trainer is left unbeaten.
 """
 import asyncio, json, sys, time, heapq, re
 from pathlib import Path
@@ -17,11 +25,14 @@ from playwright.async_api import async_playwright
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / 'tests' / 'shots' / 'playthrough'
+SOLO = '--solo' in sys.argv
+if SOLO: sys.argv.remove('--solo')
 NAME = sys.argv[1] if len(sys.argv) > 1 else 'desk'
 if NAME not in ('desk', 'phone'): sys.exit(__doc__)
 W, H, MOB = (390, 844, True) if NAME == 'phone' else (1280, 720, False)
 STARTER = sys.argv[2] if len(sys.argv) > 2 else 'foxfern'
 if STARTER not in ('foxfern', 'kindlit', 'ottide'): sys.exit(__doc__)
+TAG = NAME + ('_solo' if SOLO else '')
 OUT.mkdir(parents=True, exist_ok=True)
 
 SNAP = """(()=>{const p=WB.player,d=id=>getComputedStyle(document.getElementById(id)).display!=='none';
@@ -37,6 +48,12 @@ caught:Object.keys(B.dex.caught),msg:document.getElementById('b_msg').innerText,
 moves:[...document.querySelectorAll('#b_moves button')].map(b=>{const n=b.childNodes[0].textContent,M=Battle.MV[n]||{};return {n,p:M.p||0,c:M.c,cls:b.className,dis:b.disabled,txt:b.innerText.replace(/\\n+/g,' | ')}})}})()"""
 PARTY = """(()=>{const G=WB.G;return {party:G.party.map(k=>({sp:k.sp,L:k.L,hp:k.hp,max:Battle.calcStats(k).hp,st:k.st,moves:k.moves.map(m=>m.n+' '+m.pp),trait:k.trait,nat:Battle.NAT[k.nat].name})),
 box:G.box.length,bag:G.bag,flags:G.flags,wins:G.wins,seen:Object.keys(G.dex.seen),caught:Object.keys(G.dex.caught),pos:[WB.player.tx,WB.player.ty],map:WB.map,heal:G.heal||null,music:Battle.music()}})()"""
+MATCH = """(()=>{const B=Battle.dbg();if(!B||!B.foe)return null;const ch=DATA.chart,K=DATA.kith,f=B.foe;
+const eff=(t,ts)=>ts.reduce((a,x)=>a*(ch[t][x]??1),1);
+return B.party.map((k,i)=>{const s=Battle.calcStats(k),ty=K[k.sp].types;if(k.hp<=0)return {i,sp:k.sp,L:k.L,score:-1,active:false};
+let best=0;for(const m of k.moves){const M=Battle.MV[m.n];if(!M.p||m.pp<=0)continue;const ph=M.c==='P';best=Math.max(best,(2*k.L/5+2)*M.p*(ph?s.atk/f.stat.def:s.spa/f.stat.spd)*(ty.includes(M.t)?1.5:1)*eff(M.t,f.types)*(M.a||100)/100)}
+let inc=1;for(const m of f.moves){const M=Battle.MV[m.n];if(!M.p)continue;const ph=M.c==='P';inc=Math.max(inc,(2*f.L/5+2)*M.p*(ph?f.stat.atk/s.def:f.stat.spa/s.spd)*(f.types.includes(M.t)?1.5:1)*eff(M.t,ty))}
+return {i,sp:k.sp,L:k.L,active:!!(B.me&&B.me.inst===k),score:best/inc*k.hp/s.hp,best}})})()"""
 GRID = """(()=>{const g=[],[w,h]=WB.size();for(let y=0;y<h;y++){const r=[];for(let x=0;x<w;x++)r.push(WB.getT(x,y));g.push(r)}
 return {g,npcs:WB.npcs.filter(n=>!n.hidden).map(n=>[n.tx,n.ty,n.id])}})()"""
 DV = [(0, 1), (0, -1), (-1, 0), (1, 0)]            # down, up, left, right  (matches the game's dir numbering)
@@ -52,7 +69,7 @@ class Bot:
     def __init__(s, pg):
         s.pg = pg; s.t0 = time.time(); s.log = []; s.errs = []; s.dialog = []; s.battles = []; s.cur = None
         s.plans = []; s.lastdlg = None; s.nshot = 0; s.flags = []; s.stage = 'boot'; s.stages = []
-        s.want_catch = False; s.steps = 0; s.held = None; s.unexpected = []
+        s.want_catch = False; s.steps = 0; s.held = None; s.unexpected = []; s.train = False; s.switched = set()
 
     def note(s, *a):
         line = f"[{time.time() - s.t0:6.1f}s {s.stage}] " + ' '.join(str(x) for x in a)
@@ -66,7 +83,7 @@ class Bot:
     async def snap(s): return await s.js(SNAP)
 
     async def shot(s, tag):
-        s.nshot += 1; p = OUT / f'{NAME}_{s.nshot:02d}_{tag}.png'
+        s.nshot += 1; p = OUT / f'{TAG}_{s.nshot:02d}_{tag}.png'
         await s.pg.screenshot(path=str(p)); s.note('shot', p.name)
 
     def begin(s, name):
@@ -113,7 +130,10 @@ class Bot:
             lo = min(range(len(pw)), key=lambda i: pw[i])
             idx = lo if newp > pw[lo] else len(opts) - 1
             s.note('move choice:', t, '|', info['html'].strip(), '->', opts[idx]['t'])
-        elif 'next Kith' in t: idx = next(i for i, o in enumerate(opts) if not o['dis'])
+        elif 'next Kith' in t:
+            m = await s.js(MATCH) or []
+            ok = [x for x in m if x['score'] >= 0 and not opts[x['i']]['dis']]
+            idx = max(ok, key=lambda x: x['score'])['i'] if ok else next(i for i, o in enumerate(opts) if not o['dis'])
         elif t in ('Saved', 'Could not save', 'End of Chapter One'):
             if t != 'Saved': await s.shot('card_' + t.replace(' ', '_').lower())
             s.note('card:', t, '|', info['html'].replace('\n', ' ')); idx = 0
@@ -142,7 +162,7 @@ class Bot:
         dmg = [m for m in b['moves'] if m['p'] and not m['dis']]
         sc = lambda m: m['p'] * (2 if ' se' in m['cls'] else .5 if 'nve' in m['cls'] else 1)
         act = None
-        catch = s.want_catch and b['kind'] == 'wild' and bag.get('orb', 0) > 0 and foe['key'] not in b['caught'] and len(b['party']) < 6
+        catch = s.want_catch and b['kind'] == 'wild' and bag.get('orb', 0) > 0 and foe['key'] not in b['caught'] and len(b['party']) < 3
         if me['hp'] / me['max'] < .34 and bag.get('salve', 0) > 0 and foe['hp'] / foe['max'] > .25:
             act = 'salve'
             s.plan('Bag', lambda i: next(k for k, o in enumerate(i['opts']) if o['t'].startswith('Mending Salve')))
@@ -152,6 +172,10 @@ class Bot:
             act = 'orb'
             s.plan('Bag', lambda i: next(k for k, o in enumerate(i['opts']) if o['t'].startswith('Tether Orb')))
             await s.pg.locator('#b_aBag').click()
+        elif (sw := await s.want_switch(b)) is not None:
+            act = 'switch to ' + sw['sp']
+            s.plan('Switch to which', lambda i, k=sw['i']: k)
+            await s.pg.locator('#b_aKith').click()
         else:
             pool = dmg or [m for m in b['moves'] if not m['dis']]
             m = (min if catch else max)(pool, key=sc) if dmg else pool[0]
@@ -160,6 +184,20 @@ class Bot:
         for _ in range(30):
             await s.wait(100); n = await s.snap()
             if n['bbusy'] or not n['battle'] or n['ch']: break
+
+    async def want_switch(s, b):
+        """Switch when another Kith is a much better match for this foe. In a training fight the weak lead
+        stays in for one turn, then hands over to the strongest so both share the XP. Once per foe."""
+        key = (len(s.battles), b['foe']['n'], b['foe']['L'])
+        if key in s.switched or b['kind'] == 'wild' and s.want_catch: return None
+        m = await s.js(MATCH) or []
+        cur = next((x for x in m if x['active']), None); alt = [x for x in m if x['score'] > 0 and not x['active']]
+        if not cur or not alt: return None
+        best = max(alt, key=lambda x: x['score'])
+        if b['kind'] == 'wild':
+            if not s.train or s.cur['turns'] < 2 or best['L'] < b['foe']['L'] + 2 or cur['L'] >= b['foe']['L'] + 2: return None
+        elif best['score'] < cur['score'] * 2.2 or cur['score'] > 2.5: return None
+        s.switched.add(key); return best
 
     async def end_battle(s):
         c = s.cur; s.cur = None; p = await s.js(PARTY)
@@ -310,17 +348,18 @@ async def play(b: Bot):
     for attempt in range(3):
         if await b.flag('t_theo'): break
         await b.goto([(x, 32) for x in (36, 35, 34, 37)], until=lambda: b.flag('t_theo'), grass_cost=4); await b.pump()
+        if not await b.flag('t_theo'): await grind(b, 'route1', 5 + attempt)
     b.note('theo beaten', await b.flag('t_theo'), json.dumps((await b.js(PARTY))['party'])); await b.shot('route1_after_theo')
     if await b.flag('t_theo'): await b.interact(*await b.npc_pos('theo'))
 
     await overworld_heal(b)
     b.begin('route1_wild')
     await b.pump(); await (pg.locator('#timeBtn').click() if MOB else pg.keyboard.press('t')); await b.wait(500); await b.shot('route1_evening')
-    b.want_catch = True
+    b.want_catch = not SOLO
     grid = (await b.js(GRID))['g']; grass = [(x, y) for y in range(6, 47) for x in range(60) if grid[y][x] == 3]
     b.note('tall grass tiles on Route 1:', len(grass))
     nb = len(b.battles); s0 = b.steps; t0 = time.time(); k = 0
-    async def enough(): return len((await b.js(PARTY))['party']) >= 2 and len(b.battles) - nb >= 3
+    async def enough(): return (SOLO or len((await b.js(PARTY))['party']) >= 3) and len(b.battles) - nb >= 3
     sn = await b.pump(); near = sorted(grass, key=lambda t: abs(t[0] - sn['tx']) + abs(t[1] - sn['ty']))[:40]
     while not await enough() and time.time() - t0 < 420:
         tgt = near[(k * 13) % len(near)]; k += 1
@@ -329,6 +368,7 @@ async def play(b: Bot):
         if k % 3 == 0: await overworld_heal(b)
     b.want_catch = False
     b.note(f'wild phase: {len(b.battles) - nb} battles in {b.steps - s0} steps, {round(time.time() - t0)}s', json.dumps((await b.js(PARTY))['party']))
+    await grind(b, 'route1', TARGET['mira'])
 
     await overworld_heal(b)
     b.begin('sensor')
@@ -341,10 +381,11 @@ async def play(b: Bot):
     for attempt in range(3):
         if await b.flag('t_mira'): break
         await b.goto([(x, 15) for x in (26, 27, 25, 28)], until=lambda: b.flag('t_mira'), grass_cost=4); await b.pump()
-        if not await b.flag('t_mira'): await overworld_heal(b)
+        if not await b.flag('t_mira'): await grind(b, 'route1', TARGET['mira'] + attempt + 1)
     b.note('mira beaten', await b.flag('t_mira')); await b.shot('route1_night')
     if await b.flag('t_mira'): await b.interact(*await b.npc_pos('mira'))
 
+    if SOLO and not await b.flag('t_mira'): return       # the difficulty check has its answer
     b.begin('north_exit')
     b.note('reached Route 2:', await go_north(b, 'route2')); await b.shot('route2_arrive')
 
@@ -353,13 +394,14 @@ async def play(b: Bot):
     hp0 = (await b.js(PARTY))['party'][0]['hp']; await b.interact(*await b.npc_pos('dell'))
     b.note('farmer heal: lead hp', hp0, '->', (await b.js(PARTY))['party'][0]['hp'])
     for tid, lane in (('nell', [(24, 76), (23, 76)]), ('bram', [(34, 56), (35, 56)]), ('odell', [(26, 36), (25, 36)])):
-        for attempt in range(3):
+        for attempt in range(4):
             if await b.flag('t_' + tid): break
             if await b.js("WB.map") != 'route2': b.note('lost a battle; walking back to Route 2'); await go_north(b, 'route2')
-            await overworld_heal(b)
+            await grind(b, 'route2', TARGET[tid] + attempt)
             await b.goto(lane, until=lambda tid=tid: b.flag('t_' + tid), grass_cost=4); await b.pump()
         b.note(tid, 'beaten', await b.flag('t_' + tid))
         if await b.flag('t_' + tid) and await b.js("WB.map") == 'route2': await b.interact(*await b.npc_pos(tid))
+    if SOLO: return
     if await b.js("WB.map") != 'route2': await go_north(b, 'route2')
     await b.shot('route2_road')
     bag0 = (await b.js(PARTY))['bag']; items = [tuple(int(v) for v in k.split(',')) for k in await b.js("WB.items()")]
@@ -409,6 +451,61 @@ async def play(b: Bot):
     b.begin('end')
 
 
+# The lowest level the whole team should reach before each trainer. A loss adds a level.
+TARGET = {'mira': 7, 'nell': 10, 'bram': 10, 'odell': 12}
+
+
+async def set_lead(b: Bot, i):
+    """Move party member i to the front from the pause menu, like a player would."""
+    if i == 0: return
+    b.plan('Field Assistant', lambda _: 0); b.plan('Your Kith', lambda _, i=i: i)
+    b.plan('', lambda info: next(k for k, o in enumerate(info['opts']) if o['t'].startswith('Move to the front')))
+    b.plan('Your Kith', lambda info: len(info['opts']) - 1); b.plan('Field Assistant', lambda info: len(info['opts']) - 1)
+    await b.pump(); await (b.pg.locator('#menuBtn').click() if MOB else b.pg.keyboard.press('m')); await b.wait(300); await b.pump(); b.plans.clear()
+
+
+async def rest(b: Bot, area):
+    """Heal the whole team for free: June at home on Route 1, Farmer Dell on Route 2."""
+    who = 'june' if area == 'route1' else 'dell'
+    if await b.js("WB.map") != ('hearthmoss' if area == 'route1' else 'route2'): return
+    await b.interact(*await b.npc_pos(who))
+
+
+async def grind(b: Bot, area, target, limit=900):
+    """Train in the tall grass until every Kith on the team is at least `target`. The weakest leads;
+    a stronger one takes over on its second turn, so both earn XP. Rests when the team is worn down."""
+    if SOLO: await overworld_heal(b); await rest(b, area); return
+    want_map = 'hearthmoss' if area == 'route1' else 'route2'
+    rows = range(6, 47) if area == 'route1' else range(60, 92)
+    t0 = time.time(); n0 = len(b.battles); k = 0
+    await b.pg.evaluate('Battle.setSpeed(6)'); b.train = True
+    try:
+        while time.time() - t0 < limit:
+            p = await b.js(PARTY)
+            if p['map'] != want_map: await go_north(b, want_map)
+            levels = [x['L'] for x in p['party']]; b.want_catch = len(levels) < 3
+            if min(levels) >= target and len(levels) >= 3: break
+            hurt = sum(x['hp'] for x in p['party']) < .55 * sum(x['max'] for x in p['party']) or any(x['hp'] == 0 for x in p['party'])
+            if hurt: await rest(b, area); p = await b.js(PARTY)
+            low = min(range(len(p['party'])), key=lambda i: (p['party'][i]['L'], -p['party'][i]['hp']))
+            await set_lead(b, low)
+            grid = (await b.js(GRID))['g']; sn = await b.pump()
+            grass = [(x, y) for y in rows for x in range(len(grid[0])) if grid[y][x] == 3]
+            near = sorted(grass, key=lambda t: abs(t[0] - sn['tx']) + abs(t[1] - sn['ty']))[:40]
+            nb = len(b.battles)
+            async def fought(nb=nb): return len(b.battles) > nb
+            for _ in range(8):
+                if await fought(): break
+                tgt = near[(k * 13) % len(near)]; k += 1
+                try: await b.goto([tgt], until=fought, grass_cost=.3, run=False, tries=6)
+                except Stuck as e: b.note('grass target skipped', tgt, e)
+    finally:
+        await b.pg.evaluate('Battle.setSpeed(1)'); b.train = False; b.want_catch = False
+    p = await b.js(PARTY)
+    b.note(f'grind {area} to {target}: {len(b.battles) - n0} battles, {round(time.time() - t0)}s ->', [f"{x['sp']} {x['L']}" for x in p['party']])
+    await rest(b, area)
+
+
 async def go_north(b: Bot, target, tries=6):
     """Walk out of the north edge of each area until we are in `target`. Trainers and wild Kith on the way are fought.
     A lost battle sends the player back to where they last rested, so this simply sets off north again."""
@@ -456,13 +553,16 @@ async def main():
         final = None
         try: final = await b.js(PARTY)
         except Exception: pass
-        (OUT / f'{NAME}_report.json').write_text(json.dumps({'crash': crash, 'errors': b.errs, 'suspicious_text': b.flags, 'unexpected_choosers': b.unexpected,
+        (OUT / f'{TAG}_report.json').write_text(json.dumps({'crash': crash, 'errors': b.errs, 'suspicious_text': b.flags, 'unexpected_choosers': b.unexpected,
             'stages': b.stages, 'steps': b.steps, 'battles': b.battles, 'dialog': b.dialog, 'final': final, 'total_s': round(time.time() - b.t0)}, indent=1), encoding='utf-8')
-        (OUT / f'{NAME}_log.txt').write_text('\n'.join(b.log), encoding='utf-8')
+        (OUT / f'{TAG}_log.txt').write_text('\n'.join(b.log), encoding='utf-8')
         for c in b.battles:
             if c.get('kind') == 'trainer': print(f"  trainer battle vs {c.get('foe')}: {c['turns']} turns, salves used {sum('salve' in a for a in c['acts'])}", flush=True)
-        ok = not crash and not b.errs and not b.flags and not b.unexpected
-        print('PASS' if ok else 'FAIL', NAME, STARTER, 'crash:', crash, 'errors:', len(b.errs), 'suspicious text:', len(b.flags), 'battles:', len(b.battles), flush=True)
+        missing = [f for f in ('t_theo', 't_mira', 't_nell', 't_bram', 't_odell', 'done') if not (final and final['flags'].get(f))]
+        if missing: b.note('!! not reached:', missing)
+        # A solo run is a difficulty check: it passes when the starter alone could NOT clear every trainer.
+        ok = not crash and not b.errs and not b.flags and not b.unexpected and (any(f.startswith('t_') for f in missing) if SOLO else not missing)
+        print('PASS' if ok else 'FAIL', NAME, STARTER, 'solo' if SOLO else '', 'missing:', missing, 'crash:', crash, 'errors:', len(b.errs), 'suspicious text:', len(b.flags), 'battles:', len(b.battles), flush=True)
         await br.close()
         return ok
 

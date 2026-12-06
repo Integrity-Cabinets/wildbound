@@ -273,7 +273,7 @@ Position triggers live in `arrive()`: the no-Kith gate at `ty <= 49`, the north 
 
 ### Encounters and trainers
 
-Wild encounters: 14% per step in tall grass, never within three steps of the last one. Morning uses the day table; evening and night use the dusk table. Levels 2–4.
+Wild encounters: 14% per step in tall grass, never within three steps of the last one. Morning uses the day table; evening and night use the dusk table. Route 1 levels 3–5 (Sparkit 4–5, Silkling 3–4 by day). Route 2 (`R2`, the same day and dusk): Burrowbit 30% and Peeplet 25% at 6–9, Cobblit 20% at 7–10, Silkling 15% at 6–8, Sparkit 10% at 7–9.
 
 | Kith | Day | Dusk |
 | --- | ---: | ---: |
@@ -285,9 +285,13 @@ Wild encounters: 14% per step in tall grass, never within three steps of the las
 | Trainer | Team | AI skill | Reward |
 | --- | --- | ---: | --- |
 | Cole (battle 1) | The starter that beats yours, level 5, knowing only Shove and Disarming Look | 0.55 | none |
-| Scout Theo | Burrowbit 3, Peeplet 2 | 0.6 | 1 Mending Salve |
-| Wanderer Mira | Silkling 4, Sparkit 4 | 0.75 | 2 Tether Orbs |
+| Scout Theo | Burrowbit 4, Peeplet 4 | 0.6 | 1 Mending Salve |
+| Wanderer Mira | Silkling 7, Sparkit 7, Peeplet 8 | 0.75 | 2 Tether Orbs |
+| Student Nell (Route 2) | Sparkit 9, Lumoth 10 (Scale Dust, Nibble, Pester, Silk Bind) | 0.7 | 1 Mending Salve |
+| Prospector Bram (Route 2) | Cobblit 10, Burrowbit 10, Cobblit 11 | 0.75 | 2 Tether Orbs |
+| Wanderer Odell (Route 2) | Cobblit 11 holding a Calder Fig, Threadwraith 11 (Creep, Nibble, Pester, Quick Pounce), Peeplark 13 | 0.8 | 1 Clearfruit |
 
+**Difficulty (rebalanced 6 December 2026).** Derek does not want Chapter One beatable with one Kith; players are expected to catch more and to grind. Before the rebalance the test bot cleared every trainer with a lone Foxfern that ended at level 11. Trainer Kith now have potential 15 (was 12), and a team entry is `[species, level, held, moves]`, so a trainer can carry a chosen move set. Each starter meets a trainer that walls it alone: Foxfern struggles with Mira and Nell (Gale and Swarm) and Odell, Kindlit with Bram's Stone team, Ottide with Nell's Sparkit. A simple battle simulator (same damage formula and AI as the game) put a lone starter at about 40 to 175 wild battles of grinding to finish Route 2. In the playthrough tests a lone Foxfern lost to Mira five times running and a lone Kindlit lost to Bram 32 times running, while the bot's trained teams (three or four Kith, levels 12 to 17 by the end) beat everyone; Odell is the hardest fight and took two to five tries. Trainers still pay 16 × their top level, so payouts rose with the levels.
 Cole's cut-down move list is deliberate. With his type advantage and a full move set the first fight was close to unwinnable. Theo and Mira, their dialog, and the two villagers' lines were invented in the chat session; Derek has not objected, but he has not explicitly approved them either.
 
 ### Items and saving

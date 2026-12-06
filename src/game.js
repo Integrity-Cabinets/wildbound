@@ -98,8 +98,8 @@ function enterMap(id){G.map=id;buildMap(MAPS[id]);if(id==='hearthmoss')placeProp
 async function travel(id,x,y,dir){await UI.fade(true);enterMap(id);warp(player,x,y,dir);const[dx,dy]=DV[OPP[dir]];warp(follower,x+dx,y+dy,dir);await buildNpcs();area='';setArea();save();await pause(120);await UI.fade(false)}
 
 /* ================= encounters & battles ================= */
-const R2=[['burrowbit',30,5,8],['peeplet',25,5,8],['cobblit',20,6,8],['silkling',15,5,7],['sparkit',10,6,8]];
-const TABLES={hearthmoss:{day:[['peeplet',35,2,4],['burrowbit',30,2,4],['silkling',20,2,3],['sparkit',15,3,4]],dusk:[['burrowbit',35,2,4],['silkling',30,2,4],['peeplet',25,2,4],['sparkit',10,3,4]]},route2:{day:R2,dusk:R2}};
+const R2=[['burrowbit',30,6,9],['peeplet',25,6,9],['cobblit',20,7,10],['silkling',15,6,8],['sparkit',10,7,9]];
+const TABLES={hearthmoss:{day:[['peeplet',35,3,5],['burrowbit',30,3,5],['silkling',20,3,4],['sparkit',15,4,5]],dusk:[['burrowbit',35,3,5],['silkling',30,3,5],['peeplet',25,3,5],['sparkit',10,4,5]]},route2:{day:R2,dusk:R2}};
 const TINT={am:null,pm:'rgb(255,214,170)',night:'rgb(120,134,205)'};
 async function flashIn(){$('ctrl').classList.add('hide');const fl=$('flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');Battle.sfx('zap');await pause(880);setTimeout(()=>fl.classList.remove('go'),200)}
 async function runBattle(o){await flashIn();const r=await Battle.start(Object.assign({party:G.party,bag:G.bag,dex:G.dex,resonance:!!G.flags.resonance,tint:TINT[tod],arena:'glade'},o));$('ctrl').classList.remove('hide');playArea({delay:.3,fadeIn:1});await refreshFollower();return r}
@@ -153,10 +153,10 @@ function npcsHearthmoss(){const f=G.flags;
   const c=addNpc({id:'cole',ch:'cole',tx:48,ty:61,dir:2,talk:talkCole});
   if(f.starter){c.hidden=true;for(const k in PROPS.orbs)PROPS.orbs[k].dead=true;if(!f.sensor)warp(w,24,19,2)}
   PROPS.sensor.dead=!f.sensor;block(23,18,23,18,f.sensor?1:0);
-  addNpc({id:'theo',ch:'npc_teen_m',tx:33,ty:32,dir:3,name:'SCOUT THEO',trainer:{name:'Scout Theo',skill:.6,team:[['burrowbit',3],['peeplet',2]],
+  addNpc({id:'theo',ch:'npc_teen_m',tx:33,ty:32,dir:3,name:'SCOUT THEO',trainer:{name:'Scout Theo',skill:.6,team:[['burrowbit',4],['peeplet',4]],
     intro:["Hold it! You've got the look of somebody on their first day.","So have I. Let's find out which of us it shows on more!"],win:["Huh. It shows on me more.","Take this. You'll get more use out of it than I will."],lose:["Ha! Second day's going to be even better!"],gift:['salve',1],
     after:["I'm staying on Route 1 until Burrowbit stops digging up my lunch."]}});
-  addNpc({id:'mira',ch:'npc_traveler_f',tx:29,ty:15,dir:2,name:'WANDERER MIRA',trainer:{name:'Wanderer Mira',skill:.75,team:[['silkling',4],['sparkit',4]],
+  addNpc({id:'mira',ch:'npc_traveler_f',tx:29,ty:15,dir:2,name:'WANDERER MIRA',trainer:{name:'Wanderer Mira',skill:.75,team:[['silkling',7],['sparkit',7],['peeplet',8]],
     intro:["You walked right past that grey patch too, didn't you.","Everyone does. Battle me and I'll tell you what I think it is."],win:["I think it's a warning. That's all I've got. Sorry.","Here. For the road to Cindervale."],lose:["No answer for you, then. Come back stronger."],gift:['orb',2],
     after:["Cindervale's a good walk north, up the Cinder Road. Their Gym leader works the mines between challengers."]}});
   // ---- the village, going about its morning ----
@@ -172,13 +172,13 @@ function npcsHearthmoss(){const f=G.flags;
   addKith({id:'k_spark',sp:'sparkit',tx:41,ty:21,wander:2,lines:["A Sparkit, grooming the static out of its tail.","It notices you, crackles once, and goes back to it."]})}
 function npcsRoute2(){
   const T_=(o,t)=>addNpc(Object.assign({},o,{trainer:t}));
-  T_({id:'nell',ch:'npc_student_f',tx:26,ty:76,dir:2,name:'STUDENT NELL'},{name:'Student Nell',skill:.65,team:[['sparkit',5],['silkling',5]],
+  T_({id:'nell',ch:'npc_student_f',tx:26,ty:76,dir:2,name:'STUDENT NELL'},{name:'Student Nell',skill:.7,team:[['sparkit',9],['lumoth',10,null,['Scale Dust','Nibble','Pester','Silk Bind']]],
     intro:["Wait! I'm writing a paper on first-year trainers.","You're my sample. Battle me!"],win:["That's going in the paper. Under 'limitations'.","Take this. Field supplies."],lose:["Fascinating. I'll make a note of that."],gift:['salve',1],
     after:["A Silkling becomes one of two things when it grows up, and it never gets a say in which. I think about that a lot."]});
-  T_({id:'bram',ch:'npc_crafter_m',tx:32,ty:56,dir:3,name:'PROSPECTOR BRAM'},{name:'Prospector Bram',skill:.7,team:[['cobblit',6],['burrowbit',6]],
+  T_({id:'bram',ch:'npc_crafter_m',tx:32,ty:56,dir:3,name:'PROSPECTOR BRAM'},{name:'Prospector Bram',skill:.75,team:[['cobblit',10],['burrowbit',10],['cobblit',11]],
     intro:["Road toll! …No, I'm joking. There's no toll.","There is a battle, though."],win:["Solid. You'd do all right underground.","Here. These turned up in the long grass."],lose:["Stone doesn't hurry, friend. Come back when you've stopped hurrying."],gift:['orb',2],
     after:["Dara Flint taught half this road to battle. Her Cobblit doesn't go down. It just gets around to it, eventually."]});
-  T_({id:'odell',ch:'npc_traveler_m',tx:28,ty:36,dir:2,name:'WANDERER ODELL'},{name:'Wanderer Odell',skill:.75,team:[['peeplet',6],['burrowbit',6],['cobblit',7,'fig']],
+  T_({id:'odell',ch:'npc_traveler_m',tx:28,ty:36,dir:2,name:'WANDERER ODELL'},{name:'Wanderer Odell',skill:.8,team:[['cobblit',11,'fig'],['threadwraith',11,null,['Creep','Nibble','Pester','Quick Pounce']],['peeplark',13]],
     intro:["Last stretch before town, and you still look fresh.","Let's fix that."],win:["Ha! All right. Cindervale's earned you.","For the road."],lose:["The Rest Lodge is free, you know. Just saying."],gift:['clear',1],
     after:["The Rest Lodge is on the west street, past the square. Free to every trainer. The League gets that much right."]});
   amb({id:'dell',ch:'npc_farmer_m',tx:43,ty:87,dir:0,name:'FARMER DELL',talk:async()=>{await tell('FARMER DELL',["You've the look of someone who's been in the long grass. It wears a team down faster than any trainer on this road.","Sit. The water's from our own well. Wake up here if it goes badly, too. I'd sooner carry you back than read about you."]);
@@ -280,7 +280,7 @@ async function sensorScene(){const w=npc('wren');face(w,player);
   await tell('wren',["Your team looks tired. There. Off you go, Field Assistant."]);save()}
 async function trainerBattle(n){const t=n.trainer;await bubbleAt(n);const d=n.dir,dist=Math.abs(player.tx-n.tx)+Math.abs(player.ty-n.ty);
   if(dist>1)await walk(n,Array(dist-1).fill(d));player.dir=OPP[n.dir];
-  await tell(n.name,t.intro);const foes=t.team.map(([sp,L,held])=>{const k=Battle.newKith(sp,L,{pot:12});if(held)k.held=held;return k});
+  await tell(n.name,t.intro);const foes=t.team.map(([sp,L,held,moves])=>{const k=Battle.newKith(sp,L,{pot:15,moves});if(held)k.held=held;return k});
   const res=await runBattle({kind:'trainer',foes,trainer:{name:t.name,skill:t.skill}});
   if(res.result==='win'){G.wins++;G.flags['t_'+n.id]=1;await tell(n.name,t.win);const pay=t.pay||16*Math.max(...t.team.map(x=>x[1]));G.money+=pay;const got=[`${t.name} handed over ${pay} ${COIN}.`];if(t.gift){give(t.gift[0],t.gift[1]);got.push(`You received ${qty(t.gift[0],t.gift[1])}.`)}await note(got);await checkEvos();save()}
   else{await tell(n.name,t.lose);await whiteout()}}

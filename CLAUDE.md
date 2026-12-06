@@ -13,11 +13,12 @@ python3 build.py            # assemble dist/index.html from src/
 python3 build.py --data     # also rebuild src/data.json from assets/ and data/ (needs Pillow)
 node --check dist/game.check.js   # syntax check of the assembled script
 python3 tests/drive.py <name> <width> <height> <mobile 0|1> < script.txt   # scripted playthrough (needs Playwright + Chromium)
-python3 tests/playthrough.py desk    # plays all of Chapter One with real input, about eight minutes
+python3 tests/playthrough.py desk    # plays all of Chapter One with real input, catching and training a team; about 40 minutes
 python3 tests/playthrough.py phone   # the same at 390×844 with the touch controls
+python3 tests/playthrough.py desk foxfern --solo   # difficulty check: the starter alone, no grinding; passes when it cannot clear every trainer
 ```
 
-Run both `playthrough.py` modes after any change to gameplay, layout or input. They exit 1 on a page error, a stall or broken text, and write a log and screenshots to `tests/shots/playthrough/`.
+Run both `playthrough.py` modes after any change to gameplay, layout or input. They exit 1 on a page error, a stall, broken text or an unbeaten trainer, and write a log and screenshots to `tests/shots/playthrough/`.
 
 `dist/index.html` is the whole game in one file: no server, no dependencies. Open it in a browser. It must keep working as a single self-contained file on both desktop and phones, because it is published as a web artifact.
 
@@ -40,7 +41,7 @@ Run both `playthrough.py` modes after any change to gameplay, layout or input. T
 | `art/` | Concept lineups and review sheets. Not loaded by the game. |
 | `docs/` | `HANDOFF.md` (development handoff), `ART_PIPELINE.md` (art contract), `KITH_ROSTER.md` (creature plan), art pack handoff and layout indexes, HD-2D direction, and `camera_calibration.json` (the measured camera for artists). |
 | `tests/drive.py` | Playwright driver. `window.WB` exposes debug hooks (state, warp, start a wild battle). |
-| `tests/playthrough.py` | Start-to-finish Chapter One playthrough with real key, touch and click input. |
+| `tests/playthrough.py` | Start-to-finish Chapter One playthrough with real key, touch and click input. The bot catches a team, trains the weakest, rests and grinds before each trainer; grinding battles run faster through the test-only `Battle.setSpeed(n)`. |
 
 ## Art workflow
 
