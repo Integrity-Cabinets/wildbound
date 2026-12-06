@@ -7,7 +7,7 @@
 - How the project works: `CLAUDE.md` (rules and layout) and `docs/HANDOFF.md` (full handoff, story canon, decisions).
 - Art requests for ChatGPT: `docs/ART_WISHLIST.md`. Every line of in-game text: `docs/DIALOG.md`.
 
-Last updated: 29 November 2026, from Derek's work desktop.
+Last updated: 6 December 2026, from a cloud session (roster planning only; no game changes since 29 November).
 
 ## State of `main`
 
@@ -29,6 +29,7 @@ Everything below is merged, pushed and live on the play link.
 
 ## Waiting on Derek
 
+- **Kith roster plan:** `docs/KITH_ROSTER_PLAN.md` (drafted 6 December) lists all existing Kith, proposes Wave 3 (#36–#51, the Lumen City stretch) and a type focus for every later stretch. Needs Derek's yes on Wave 2, and his review of Wave 3, with ChatGPT's feedback on the designs.
 - **Title music:** only Derek can hear it. Is it too busy, too shrill, too loud, or right? Does the logo land on the beat?
 - **Opening line:** "In the Calder Reach, nobody walks alone."
 - **Item names:** Deep Balm, Pinebark Tea, Rousing Tonic, Bloom Bud.
