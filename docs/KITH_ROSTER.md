@@ -1,6 +1,6 @@
 # Wildbound — Kith Roster and Production Plan
 
-Exported 23 November 2026 from the game data (`data/species.json` in the Integrity-Cabinets/wildbound repo). This file is the roster the Character & Asset Bible refers to. Fields marked **UNDECIDED** have not been designed yet; do not invent values for them.
+Exported 23 November 2026 from the game data and updated 6 December 2026 with Derek's approval of Waves 2 and 3 (`data/species.json` in the Integrity-Cabinets/wildbound repo). This file is the roster the Character & Asset Bible refers to. Fields marked **UNDECIDED** have not been designed yet; do not invent values for them.
 
 ## 1. Counts
 
@@ -8,8 +8,8 @@ Exported 23 November 2026 from the game data (`data/species.json` in the Integri
 | --- | ---: |
 | Planned total | **180** (151 in the main dex, 29 postgame-only) |
 | Designed, with approved art | 23 (#1–#23) |
-| Designed in this document for the next wave (Wave 2) | 12 (#24–#35) |
-| Still to design after Wave 2 | 145 (116 main dex, 29 postgame) |
+| Designed and approved, art not yet made (Waves 2 and 3) | 28 (#24–#51) |
+| Still to design after Wave 3 | 129 (100 main dex, 29 postgame) |
 
 The 29 postgame Kith include the three Primals (Calderon, Marivane, Hollowroot) and the mythical Vowling.
 
@@ -17,7 +17,7 @@ The 29 postgame Kith include the three Primals (Calderon, Marivane, Hollowroot) 
 
 Sixteen types: Beast, Ember, Tide, Bloom, Volt, Gale, Stone, Frost, Brawl, Venom, Mind, Shade, Metal, Fae, Wyrm, Swarm.
 
-Not yet represented by any designed Kith after Wave 2: **Frost, Venom, Wyrm**. Metal, Fae and Shade exist only as second types.
+Not yet represented by any designed Kith after Wave 3: **Frost**. Fae and Shade exist only as second types.
 
 ## 3. Completed roster (#1–#23)
 
@@ -136,13 +136,13 @@ These are approved designs; the briefs are kept for reference and consistency.
 
 ## 4. The planned roster by stretch of the game
 
-The per-stretch counts below are **provisional targets**, not designed lists. Only Wave 2 has named Kith.
+The per-stretch counts below are **provisional targets**, not designed lists. Only Waves 2 and 3 have named Kith. Derek's rule (6 December 2026): each stretch can lean toward its gym's type, but every stretch must stay a mix of types.
 
 | Stretch | Areas | New Kith | Running total | Status |
 | --- | --- | ---: | ---: | --- |
 | Start to Gym 2 | Hearthmoss, Routes 1–3, Cindervale, Marrowind | 23 | 23 | Art approved |
-| Gym 3 (Bloom) | Marrowind waters, Route 4, Bramblewood | 12 | 35 | **Wave 2, designed below** |
-| Gym 4 (Volt) | Route 5, Lumen City and its power works | 16 | 51 | UNDECIDED |
+| Gym 3 (Bloom) | Marrowind waters, Route 4, Bramblewood | 12 | 35 | **Wave 2, approved 6 Dec 2026; art requested** |
+| Gym 4 (Volt) | Route 5, Lumen City and its power works | 16 | 51 | **Wave 3, approved 6 Dec 2026; art requested** |
 | Gym 5 (Gale) | Highcrest cliffs and wind plateaus | 16 | 67 | UNDECIDED |
 | Gym 6 (Frost) | Mountain pass, Frostfall, ice caves | 18 | 85 | UNDECIDED |
 | Gym 7 (Shade) | Duskmoor and the ruins of the old city | 18 | 103 | UNDECIDED |
@@ -152,7 +152,7 @@ The per-stretch counts below are **provisional targets**, not designed lists. On
 
 ## 5. Wave 2: the next 12 Kith (#24–#35)
 
-Six complete two-stage families, in the order the player meets them after Gym 2. They add the first pure Brawl and the first Mind Kith, and give Gym 3 its Bloom team.
+Approved by Derek on 6 December 2026. Six complete two-stage families, in the order the player meets them after Gym 2. They add the first pure Brawl and the first Mind Kith, and give Gym 3 its Bloom team.
 
 | No. | Kith | Types | Family | Evolves | Where it is found | Height |
 | ---: | --- | --- | --- | --- | --- | ---: |
@@ -193,6 +193,57 @@ Six complete two-stage families, in the order the player meets them after Gym 2.
 - **Gym 3 (Juniper Vale, Bloom), provisional team:** Snufflet, Sporeling, Gloomcap, Bramboar (ace). Her team is not final.
 - **Gender:** every Wave 2 Kith is 50% male / 50% female with no gender-variant art.
 
+## 5b. Wave 3: the Lumen City stretch (#36–#51)
+
+Approved by Derek on 6 December 2026. Sixteen Kith for Route 5, Lumen City and its power works, before Gym 4 (Nico Ampere, Volt). They add the first primary Venom, Metal and Wyrm Kith, and a rare three-stage Wyrm line hidden in the power works.
+
+| No. | Kith | Types | Family | Evolves | Where it is found | Height |
+| ---: | --- | --- | --- | --- | --- | ---: |
+| 36 | Coppling | Volt/Metal | Coppling | Dynaroll at level 28 | Lumen power works yards; uncommon | 0.4 m |
+| 37 | Dynaroll | Volt/Metal | Coppling | Final stage | Evolves from Coppling; inside the power works | 1.2 m |
+| 38 | Lorlet | Venom | Lorlet | Lorimere at level 30 | Lumen park trees, night only; uncommon | 0.3 m |
+| 39 | Lorimere | Venom/Mind | Lorlet | Final stage | Evolves from Lorlet; Lumen park at night | 1.1 m |
+| 40 | Tinpie | Metal/Gale | Tinpie | Silverjack at level 27 | Route 5 and Lumen rooftops; common | 0.4 m |
+| 41 | Silverjack | Metal/Gale | Tinpie | Final stage | Evolves from Tinpie; Lumen rooftops | 1.0 m |
+| 42 | Neonette | Volt/Tide | Neonette | Neonarch at level 29 | Lumen canals at night (fishing and surf) | 0.4 m |
+| 43 | Neonarch | Volt/Tide | Neonette | Final stage | Evolves from Neonette; Lumen canals at night | 1.5 m |
+| 44 | Quillip | Beast | Quillip | Hedgemire at level 24 | Route 5 tall grass; very common | 0.3 m |
+| 45 | Hedgemire | Beast/Venom | Quillip | Final stage | Evolves from Quillip; Route 5 thickets | 0.9 m |
+| 46 | Fuselet | Wyrm | Fuselet | Coilwyrm at level 30 | Power works cooling channels; rare | 0.6 m |
+| 47 | Coilwyrm | Wyrm/Volt | Fuselet | Tempestrix at level 52 | Evolves from Fuselet | 2.2 m |
+| 48 | Tempestrix | Wyrm/Volt | Fuselet | Final stage | Evolves from Coilwyrm | 3.4 m |
+| 49 | Tanumble | Mind | Tanumble | Tanuveil at level 32 | Lumen night market; uncommon | 0.5 m |
+| 50 | Tanuveil | Mind/Shade | Tanumble | Final stage | Evolves from Tanumble; Lumen back streets at night | 1.3 m |
+| 51 | Filanewt | Volt/Ember | Filanewt | Does not evolve | Power works boiler rooms; rare | 0.5 m |
+
+### Wave 3 visual briefs
+
+- **#36 Coppling** (Volt/Metal): Pangolin pup with overlapping scales like copper coins (#C87A44) over a soft cream face and belly (#F2E2C4), small dark eyes, a short curled tail. A faint pale-yellow spark mark (#F6CE46) on the tip of each scale row, drawn flat. Curious, nose up, mid-waddle.
+- **#37 Dynaroll** (Volt/Metal): Heavy, armoured pangolin with darker oxidised copper scales (#A0582E) edged in verdigris (#5FA898), broad shoulders, thick digging claws, and a band of yellow (#F6CE46) along the scale edges like a charged coil. Half-curled, as if about to roll. Steady, confident expression.
+- **#38 Lorlet** (Venom): Slow loris kit, soft fawn fur (#C9A57E) with a cream face, huge round amber eyes (#F2A33A) in dark eye rings, and a mauve stripe (#9A5A9E) down each forearm where its venom gland sits. Clinging to a short branch with both hands. Sleepy and sweet.
+- **#39 Lorimere** (Venom/Mind): Tall, deliberate loris standing upright, grey-brown fur (#8A7462) with a pale mask, the eye rings now a deep violet (#5A3E7A), and mauve venom patches on both elbows. Long careful fingers raised as if mid-thought. Calm and a little unsettling, never villainous.
+- **#40 Tinpie** (Metal/Gale): Magpie with a black head and back (#2A2A33), white shoulders and belly (#F0F0EE), and tin-grey wing and tail edges (#9AA2AE) with a faint sheen. Always holds a small steel washer in its beak. Hopping pose, head cocked. Needs the two-frame flying idle.
+- **#41 Silverjack** (Metal/Gale): Lean jackdaw-sized bird, slate black (#2E3038) with a silver nape (#C8CED6), steel-edged primary feathers like small blades (#AEB6C2), pale eyes, and a cloth hoard sack of scrap slung across its chest. Wings half open. Proud and sharp. Needs the two-frame flying idle.
+- **#42 Neonette** (Volt/Tide): Small round jellyfish with a translucent bell in pink (#FF6FB5) fading to cyan (#5FE3F0) at the rim, a tiny face on the bell, and four short curling tentacles. Glow is suggested with lighter pixels, not blur. Bobbing pose. Needs the two-frame idle (bell pulses).
+- **#43 Neonarch** (Volt/Tide): Tall, elegant jellyfish with a crowned bell in deep magenta (#C2408A) and cyan (#40C8E0), and long ribbon tentacles lit in bands like a neon sign. Serene half-closed eyes. Needs the two-frame idle (tentacles sway).
+- **#44 Quillip** (Beast): Round hedgehog with short buff quills (#C2A27A), a soft cream face (#F4E6CC), a pink nose and bright black eyes. Sitting up, holding a berry. Friendly and plain: the common route Kith of this stretch.
+- **#45 Hedgemire** (Beast/Venom): Big hedgehog, dark brown quills (#5A4230) tipped in purple (#9A4AB0) where it smears plant toxin, a pale face with a sly look, and stout clawed feet. Back hunched with quills raised. Tough, not sinister.
+- **#46 Fuselet** (Wyrm): Hatchling drake, slate blue (#4A5A7E) with a pale belly (#D6DEEA), two copper horn nubs (#C87A44), small stub wings, and a long tail ending in a plug-shaped tip. Big eyes, a bit clumsy. Should read clearly as a baby dragon, not a lizard like Kindlit.
+- **#47 Coilwyrm** (Wyrm/Volt): Long-bodied drake banded in navy (#2E3E66) and copper (#C87A44) like wire wrapped round a core, small crackling wings, and yellow spark marks (#F6CE46) at each band. Body loops once in a coil. Watchful and restless. Needs the two-frame flying idle.
+- **#48 Tempestrix** (Wyrm/Volt): Large storm drake in deep navy (#22305A) with a pale storm-grey belly (#C8D2E0), a row of tall lightning-rod spines down its back tipped in copper, and wide wings with yellow vein lines (#F6CE46). Head raised, wings spread. The region's late-game powerhouse: grand, calm, not monstrous. Needs the two-frame flying idle.
+- **#49 Tanumble** (Mind): Round tanuki pup, warm brown (#9A6E48) with a dark mask (#3A2E28) and cream cheeks, a striped tail, and a green leaf balanced on its head. Mischievous grin.
+- **#50 Tanuveil** (Mind/Shade): Tall tanuki in a hooded mantle of shadowy fur (#3A3450) over brown (#7A5638), a pale mask marking, and a tail ending in a small paper lantern glow (#F2C46A). Stands half-turned, one paw raised as if beginning an illusion. Charming trickster, not a villain.
+- **#51 Filanewt** (Volt/Ember): Glass-skinned newt: a pale translucent body (#DDE8EE) with a glowing filament (#FFB04A to #FFE8A0) running from head to tail like a bulb's wire, and small amber eyes. Glow drawn as lighter pixels. Low, alert pose.
+
+### Wave 3 production notes
+
+- **File IDs** are the lowercase names (`mon_coppling_front.png`).
+- **Sprite set per Kith:** front 96×96, back 96×96, follower 64×128, icon 64×32. Tempestrix may use a 128×128 battle sprite if 96 is too cramped; ask before drawing.
+- **Two-frame idles (192×96, front and back):** Tinpie, Silverjack, Neonette, Neonarch, Coilwyrm, Tempestrix.
+- **Never mirror.** No Wave 3 design has a one-sided feature.
+- **Gym 4 (Nico Ampere, Volt), provisional team:** Neonette, Voltail, Coilwyrm, Dynaroll (ace).
+- **Gender:** 50% male / 50% female for all, with no gender-variant art. Filanewt is genderless.
+
 ## 6. Story-milestone Kith
 
 | Kith | Types | Role | When the art is needed |
@@ -202,13 +253,15 @@ Six complete two-stage families, in the order the player meets them after Gym 2.
 | Marivane | Tide/Mind | Sea Primal of the Severed Isles. | Postgame wave. |
 | Hollowroot | Bloom/Shade | Forest Primal of the Deepwood. | Postgame wave. Gloomcap (#33) foreshadows it. |
 
-All four use larger 128×128 battle sprites and cannot be caught with an ordinary Tether Orb. Their detailed visual briefs are **UNDECIDED**.
+All four use larger 128×128 battle sprites and cannot be caught with an ordinary Tether Orb. Derek asked for a Calderon concept now (6 December 2026); the other three briefs are **UNDECIDED**.
+
+**Calderon concept brief** (Ember/Stone, the titan under the northern volcano). Concept art only, not sprites yet: a large painted or pixel concept sheet plus a mural-style version for story scenes. Calderon is ancient and vast, not evil: it wakes on its own 300-year cycle, and the story ends by calming it through an Oathbond. Design it as a colossal horned beast in the build of an aurochs or great ox, lying curled as if asleep, so large its shoulders and back are a ridge of cooled black basalt (#2E2A2A) with lava seams (#FF7A2A to #FFD27A) glowing between the plates. A shallow caldera sits on its back where the Wildvein gathers in a soft gold light. Horns like stacked basalt columns, a heavy brow, a slow, patient face with eyes closed. Show two states: asleep and dim (as in murals and early scenes), and stirring with the seams bright and one eye open. It must not read as a dinosaur or a dragon, and it must not look like any existing franchise's volcano titan.
 
 ## 7. Undecided fields
 
-- **Wave 2 game data:** base stats, traits, learnsets, catch rates and XP yields for #24–#35. These are not needed for art and will be set before the Kith go into the game.
+- **Wave 2 and Wave 3 game data:** base stats, traits, learnsets, catch rates and XP yields for #24–#51. These are not needed for art and will be set before the Kith go into the game.
 - **Exact encounter rates and levels** for Route 4 and Bramblewood.
-- **Names, types and designs for #36–#180**, apart from the four story Kith named above.
+- **Names, types and designs for #52–#180**, apart from the four story Kith named above.
 - **Final gym and rival teams from Gym 3 onward.**
 - **Volt Shard location** (the item that evolves Sparkit).
 - **Which chapter holds the Oath trials**, which sets when the Vowling is first seen.

@@ -411,6 +411,10 @@ Derek's instructions, in the order they came. Treat these as settled unless he r
 14. **Dad's call** happens after you have shown June your Kith and are heading toward Route 1. It used to fire right after the Cole battle, which made his line about a photo impossible.
 15. **GitHub is the source of truth.** ZIP packs are retired. ChatGPT works on `art-production` and opens pull requests.
 16. **Development moves to Claude Code** from this point.
+17. **Wave 2 Kith (#24–#35) approved** as designed (6 December 2026).
+18. **Wave 3 Kith (#36–#51) approved** as drafted, including the rare Wyrm line (Fuselet, Coilwyrm, Tempestrix) in the Lumen power works (6 December 2026).
+19. **Roster mix:** later stretches may lean toward a theme, but every stretch must stay a mix of types (6 December 2026).
+20. **Calderon concept art** is wanted now, ahead of the sprites (6 December 2026).
 
 ---
 
@@ -419,13 +423,12 @@ Derek's instructions, in the order they came. Treat these as settled unless he r
 Ask before building on any of these.
 
 1. **Where Resonance is introduced.** Proposed: the second Cole battle on Route 3, where your Kith is about to lose and syncs with you for the first time, which gives Cole a reason to chase it. The alternative was the Old Grove with the Greenwardens, alongside the Oathbond, which is much later. No answer yet.
-2. **Wave 2 Kith.** Twelve new Kith (#24–#35) were designed in the chat and given to Derek for ChatGPT; the same document is now `docs/KITH_ROSTER.md`. Derek has not confirmed the names or designs.
-3. **Playtester feedback.** He wants his friend and his brother to play and send feedback from inside the game, reviewable by him. The proposal: a Feedback item in the menu with a short form (type, note, name) that also attaches context (location, team, device, build), posting to a Google Form that fills a Google Sheet. It needs him to create the form and send its pre-filled link. He said to revisit this as the assets build out. Any text field must use a 16 px font or iOS zooms the page.
-4. **Recorded music.** Whether to keep synthesized music or bring in recorded tracks for a fuller sound. He can hear the current music and has not asked for a change.
-5. **The single-file build.** Whether it still matters now that GitHub Pages hosts the game.
-6. **The repository lives in his company's GitHub organization and is public.** He chose both. All unreleased art and design is publicly visible.
-7. **Invented content** awaiting an explicit yes: Theo and Mira, Mending Salve and Clearfruit, all Chapter One dialog.
-8. **When the Oath trials happen**, which sets when the Vowling is first seen.
+2. **Playtester feedback.** He wants his friend and his brother to play and send feedback from inside the game, reviewable by him. The proposal: a Feedback item in the menu with a short form (type, note, name) that also attaches context (location, team, device, build), posting to a Google Form that fills a Google Sheet. It needs him to create the form and send its pre-filled link. He said to revisit this as the assets build out. Any text field must use a 16 px font or iOS zooms the page.
+3. **Recorded music.** Whether to keep synthesized music or bring in recorded tracks for a fuller sound. He can hear the current music and has not asked for a change.
+4. **The single-file build.** Whether it still matters now that GitHub Pages hosts the game.
+5. **The repository lives in his company's GitHub organization and is public.** He chose both. All unreleased art and design is publicly visible.
+6. **Invented content** awaiting an explicit yes: Theo and Mira, Mending Salve and Clearfruit, all Chapter One dialog.
+7. **When the Oath trials happen**, which sets when the Vowling is first seen.
 
 ---
 
@@ -505,7 +508,7 @@ All four are built. After Gym 1, Cole's second battle is on Route 3; his third i
 
 ### Kith
 
-180 planned: 151 in the main dex and 29 postgame-only, including the Primals Calderon (Ember/Stone), Marivane (Tide/Mind) and Hollowroot (Bloom/Shade), and the mythical Vowling (Fae). 23 are designed and drawn. 12 more are designed (Wave 2). `docs/KITH_ROSTER.md` has everything, with undecided fields marked.
+180 planned: 151 in the main dex and 29 postgame-only, including the Primals Calderon (Ember/Stone), Marivane (Tide/Mind) and Hollowroot (Bloom/Shade), and the mythical Vowling (Fae). 23 are designed and drawn. 28 more are designed and approved (Waves 2 and 3, #24–#51) and waiting for art. `docs/KITH_ROSTER.md` has everything, with undecided fields marked; `docs/KITH_ROSTER_PLAN.md` has the type plan for the rest.
 
 Sixteen types: Beast, Ember, Tide, Bloom, Volt, Gale, Stone, Frost, Brawl, Venom, Mind, Shade, Metal, Fae, Wyrm, Swarm.
 

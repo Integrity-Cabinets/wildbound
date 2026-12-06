@@ -33,7 +33,6 @@ Everything below is merged, pushed and live on the play link.
 
 ## Waiting on Derek
 
-- **Kith roster plan:** `docs/KITH_ROSTER_PLAN.md` (drafted 6 December) lists all existing Kith, proposes Wave 3 (#36–#51, the Lumen City stretch) and a type focus for every later stretch. Needs Derek's yes on Wave 2, and his review of Wave 3, with ChatGPT's feedback on the designs.
 - **Title music:** only Derek can hear it. Is it too busy, too shrill, too loud, or right? Does the logo land on the beat?
 - **Opening line:** "In the Calder Reach, nobody walks alone."
 - **Item names:** Deep Balm, Pinebark Tea, Rousing Tonic, Bloom Bud.
@@ -63,6 +62,8 @@ In the order recommended to Derek on 25 November. He said he would queue these u
 5. **Smaller items:** selling to shops, a music theme each for Route 2 and Cindervale, more moves and traits, the remaining held items.
 
 ## Still needed from ChatGPT (art)
+
+- **Kith art (approved by Derek on 6 December):** Wave 2 (#24–#35), Wave 3 (#36–#51) and a Calderon concept sheet. Briefs are in `docs/KITH_ROSTER.md` sections 5, 5b and 6, and listed in `docs/ART_WISHLIST.md` section 1b. The type plan for #52–#180 is `docs/KITH_ROSTER_PLAN.md`; each stretch leans toward a theme but stays mixed.
 
 Asked for on 25 November and not yet delivered:
 
