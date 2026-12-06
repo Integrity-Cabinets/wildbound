@@ -320,7 +320,7 @@ async function partyMenu(){for(;;){if(!G.party.length){await UI.choose({title:'Y
     else{const h=await UI.choose({title:'Hold which item?',opts:can.map(id=>({label:`${IT[id].name}  ×${G.bag[id]}`,sub:IT[id].desc,ico:DATA.ui[id]}))});
       if(h>=0){if(k.held)give(k.held);k.held=can[h];G.bag[can[h]]--;Battle.sfx('heal')}}}}
 async function bagMenu(){const IT=Battle.ITEMS;for(;;){const ids=Object.keys(IT).filter(id=>G.bag[id]>0);
-    const key=`<div class="note"><b>${G.money} ${COIN}</b></div>`+(G.flags.sensor&&!G.flags.sensor2?'<div class="note"><b>Wildvein Sensor</b> · For the Archive field station in Cindervale.</div>':'');
+    const key=`<div class="note"><b>${G.money} ${COIN}</b></div>`+(G.flags.sensor&&!G.flags.sensor2?`<div class="note keyItem"><img class="ico" src="${DATA.ui.sensor}"><span><b>Wildvein Sensor</b> · For the Archive field station in Cindervale.</span></div>`:'');
     if(!ids.length){await UI.choose({title:'Bag',html:'<div class="note">Nothing here yet.</div>'+key,opts:[]});return}
     const i=await UI.choose({title:'Bag',html:key,opts:ids.map(id=>({label:`${Battle.ITEMS[id].name}  ×${G.bag[id]}`,sub:Battle.ITEMS[id].desc,dis:id==='orb',ico:DATA.ui[id]}))});if(i<0)return;const id=ids[i];
     const I=IT[id],j=await UI.choose({title:I.held?`Give the ${I.name} to…`:`Use ${I.name} on…`,opts:kithOpts(I.held?null:k=>!Battle.canUse(id,k))});if(j<0)continue;const k=G.party[j];G.bag[id]--;
