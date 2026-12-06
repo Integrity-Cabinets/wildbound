@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generated_by": "tools/check_assets.py --write",
- "count": 295,
+ "count": 303,
  "files": [
   {
    "path": "assets/battle/bg_cave.png",
@@ -1224,6 +1224,58 @@
    ]
   },
   {
+   "path": "assets/creatures/mon_brawlger_back.png",
+   "width": 96,
+   "height": 96,
+   "sha256": "f8a2215b3b376f0c504cd282cac71b62c502896a5bae59f112330def817eeacc",
+   "kind": "kith",
+   "id": "brawlger",
+   "view": "back",
+   "frame": [
+    96,
+    96
+   ]
+  },
+  {
+   "path": "assets/creatures/mon_brawlger_follow.png",
+   "width": 64,
+   "height": 128,
+   "sha256": "bc5388b8fdf8a9dced9dd3bfbb71a16a20a50e95a8dcdb3737a29d87d9cabcd3",
+   "kind": "kith",
+   "id": "brawlger",
+   "view": "follow",
+   "frame": [
+    32,
+    32
+   ]
+  },
+  {
+   "path": "assets/creatures/mon_brawlger_front.png",
+   "width": 96,
+   "height": 96,
+   "sha256": "199bd51805034c92f59f386e0289c120864a352aecb1c43732d8afc8793fd938",
+   "kind": "kith",
+   "id": "brawlger",
+   "view": "front",
+   "frame": [
+    96,
+    96
+   ]
+  },
+  {
+   "path": "assets/creatures/mon_brawlger_icon.png",
+   "width": 64,
+   "height": 32,
+   "sha256": "45b90306d442e49937b89ec45341b54b9c96f281acebfde387ae6f5b09c638af",
+   "kind": "kith",
+   "id": "brawlger",
+   "view": "icon",
+   "frame": [
+    32,
+    32
+   ]
+  },
+  {
    "path": "assets/creatures/mon_burrowbit_back.png",
    "width": 96,
    "height": 96,
@@ -1529,6 +1581,58 @@
    "sha256": "3da68885cb2cb1f4ac116c2598bde4f1e87d9f9dd38d6a5ba3b7a5be09ded22f",
    "kind": "kith",
    "id": "kindlit",
+   "view": "icon",
+   "frame": [
+    32,
+    32
+   ]
+  },
+  {
+   "path": "assets/creatures/mon_knucklet_back.png",
+   "width": 96,
+   "height": 96,
+   "sha256": "076762d994c1f37ec0c0477d709e04b14e0468d4557d3a2439674f8044f08272",
+   "kind": "kith",
+   "id": "knucklet",
+   "view": "back",
+   "frame": [
+    96,
+    96
+   ]
+  },
+  {
+   "path": "assets/creatures/mon_knucklet_follow.png",
+   "width": 64,
+   "height": 128,
+   "sha256": "10457451c83162b9cddcba630cde6e1855c057fcbbedc96161e53fe74bc273ee",
+   "kind": "kith",
+   "id": "knucklet",
+   "view": "follow",
+   "frame": [
+    32,
+    32
+   ]
+  },
+  {
+   "path": "assets/creatures/mon_knucklet_front.png",
+   "width": 96,
+   "height": 96,
+   "sha256": "6c3f810a5841de41aa93385268d58e0c49f2b73dd2a3179006ecf866bb6d6ac3",
+   "kind": "kith",
+   "id": "knucklet",
+   "view": "front",
+   "frame": [
+    96,
+    96
+   ]
+  },
+  {
+   "path": "assets/creatures/mon_knucklet_icon.png",
+   "width": 64,
+   "height": 32,
+   "sha256": "e15f363a45a658db878f3b07ec374762f0722390eaee608e63d830a4aa68cec9",
+   "kind": "kith",
+   "id": "knucklet",
    "view": "icon",
    "frame": [
     32,
