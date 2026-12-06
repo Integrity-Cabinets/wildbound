@@ -7,7 +7,7 @@
 - How the project works: `CLAUDE.md` (rules and layout) and `docs/HANDOFF.md` (full handoff, story canon, decisions).
 - Art requests for ChatGPT: `docs/ART_WISHLIST.md`. Every line of in-game text: `docs/DIALOG.md`.
 
-Last updated: 6 December 2026, from a cloud session (roster planning only; no game changes since 29 November).
+Last updated: 6 December 2026, from a Claude cloud session (branch `claude/project-thread-jjgkzz`, not merged yet).
 
 ## State of `main`
 
@@ -17,7 +17,11 @@ Everything below is merged, pushed and live on the play link.
 - Both full playthrough tests passed on desktop and on a 390×844 phone at commit `019683c` (25 November). The three art merges since then changed `assets/` and `art/` only, so the game is unchanged.
 - `python3 tools/check_assets.py` reports 295 files, 0 problems.
 
-## Done in the last session (25 November)
+## Done on 6 December (branch, waiting on Derek to merge)
+
+- **Batch 4 item icons wired in.** Clearfruit and Mending Salve show in the bag (overworld and battle), the hold menu and the Provisioner's shop. Mending Salve's new icon replaces the old potion stand-in. The Wildvein Sensor shows with its icon in the bag while you carry it. Both playthroughs passed on desktop and phone; asset check 0 problems. Items without art (Deep Balm, Pinebark Tea and the rest) still show no icon, so their rows sit a little left of the ones with icons.
+
+## Done in the session before (25 November)
 
 1. **Money, shop, items.** Currency is "marks" (approved by Derek). Trainers pay on a win. The Provisioner in Cindervale sells items. Pick-ups are scattered through all three areas.
 2. **Held items.** A Kith can carry one item that acts by itself in battle. Give, swap and take from the party or bag menu.
@@ -43,7 +47,6 @@ New art does nothing until it is wired in (`tools/build_data.py`, then `python3 
 | Batch | What arrived | What it unlocks |
 | --- | --- | --- |
 | 3, interiors | `props_interior_home`, `props_interior_lab` | Backlog item 1: the player's house and Wren's lab as places to walk into. Needs an interior system first (rooms, doors, walls and floors drawn by the engine). |
-| 4, item icons | Clearfruit, Mending Salve, Wildvein Sensor | Small job: show them in the bag and shop. Most items still have no icon. |
 | 5, common outdoor | Flowers, plants, trees, rocks, cliffs, woodland, farm, roadside, water edge, large water pieces, a common mine entrance | Dressing for every area, and the material for enlarging Hearthmoss and Route 1. |
 | Earlier | Dara Flint (walk, battle, portrait) | The Stone Gym battle. |
 
@@ -57,7 +60,7 @@ In the order recommended to Derek on 25 November. He said he would queue these u
 2. **The Stone Gym battle with Dara Flint.** Stage it at the Gym door until interiors exist.
 3. **Enlarge Hearthmoss and Route 1** using the Batch 5 art. This means splitting them into two areas and re-seating every Chapter One scene. The biggest job on the list.
 4. **Interiors** for the house and lab, now that Batch 3 has arrived.
-5. **Smaller items:** wire the three item icons, selling to shops, a music theme each for Route 2 and Cindervale, more moves and traits, the remaining held items.
+5. **Smaller items:** selling to shops, a music theme each for Route 2 and Cindervale, more moves and traits, the remaining held items.
 
 ## Still needed from ChatGPT (art)
 

@@ -116,7 +116,7 @@ for y in range(64):
         r,g,b,a=lp[x,y]
         if a and r>215 and g>180 and b<190 and y<28: lq[x,y]=(255,226,150,255)
 W['lampEmis']=enc(le)
-U={'titleBg':uri(A+'ui/ui_title_background.png'),'logo':uri(A+'ui/ui_title_logo.png'),'orb':uri(A+'ui/item_tether_orb.png'),'salve':uri(A+'ui/item_potion.png')}
+U={'titleBg':uri(A+'ui/ui_title_background.png'),'logo':uri(A+'ui/ui_title_logo.png'),'orb':uri(A+'ui/item_tether_orb.png'),'salve':uri(A+'ui/item_mending_salve.png'),'clear':uri(A+'ui/item_clearfruit.png'),'sensor':uri(A+'ui/item_wildvein_sensor.png')}
 used={t for k in K for t in K[k]['traits']}
 D={'spr':SPR,'kith':K,'chars':C,'chart':chart,'nat':nat,'traits':{t:traits[t] for t in sorted(used)},'world':W,'ui':U}
 json.dump(D,open(ROOT+'/src/data.json','w'),ensure_ascii=False,separators=(',',':'))
