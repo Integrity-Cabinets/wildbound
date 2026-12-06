@@ -1,6 +1,6 @@
 # Wildbound Kith roster: what exists and what comes next
 
-Drafted 6 December 2026 for review by Derek and ChatGPT (art lead). This is a **planning document**. `docs/KITH_ROSTER.md` stays the approved roster; nothing here is approved until Derek says so, and nothing here is wired into the game.
+Drafted 6 December 2026 for review by Derek and ChatGPT (art lead). This is a **planning document**. On 6 December 2026 Derek approved Waves 2 and 3, the Lumen placement of the Wyrm line and a Calderon concept; those now live in `docs/KITH_ROSTER.md`, which is the approved roster. Nothing here is wired into the game.
 
 Of 180 planned Kith, 23 are designed, drawn and in the game, 12 more (Wave 2) are designed but have no art, 4 story Kith are named only, and 141 are not designed. Frost, Venom and Wyrm have no Kith yet; Metal, Fae and Shade appear only as second types.
 
@@ -66,7 +66,7 @@ All four use 128×128 battle sprites and cannot be caught with an ordinary Tethe
 
 ## Proposed Wave 3 for the Lumen City stretch (#36–#51)
 
-A first draft for review: 16 Kith for Route 5, Lumen City and its power works, before Gym 4 (Nico Ampere, Volt). It introduces the first Venom, Metal and Wyrm Kith, and gives Nico three new Volt Kith to build a team from. Each design is built on an animal the genre has not already claimed for that type. Hex colours, heights and poses will be added once the list is approved, in the Wave 2 brief format.
+Approved 6 December 2026; full briefs are in `docs/KITH_ROSTER.md` section 5b. 16 Kith for Route 5, Lumen City and its power works, before Gym 4 (Nico Ampere, Volt). It introduces the first Venom, Metal and Wyrm Kith, and gives Nico three new Volt Kith to build a team from. Each design is built on an animal the genre has not already claimed for that type. Hex colours, heights and poses will be added once the list is approved, in the Wave 2 brief format.
 
 | No. | Kith | Type | Evolution line | Where | Look |
 | --- | --- | --- | --- | --- | --- |
@@ -91,7 +91,7 @@ Provisional Gym 4 team for Nico Ampere: Neonette, Voltail, Coilwyrm, Dynaroll (a
 
 ## Plan for the rest of the roster (#52–#180)
 
-The counts per stretch are the targets already in `docs/KITH_ROSTER.md`. The type focus is proposed: each stretch leans on its gym's type, fills a gap, and seeds the Kith that the Elite Four (Venom, Brawl, Mind, Wyrm) and later gyms will need.
+The counts per stretch are the targets already in `docs/KITH_ROSTER.md`. The type focus is a lean, not a rule: Derek wants every stretch to stay a mix of types (6 December 2026). Each stretch leans a little toward its gym's type, fills a gap, and seeds the Kith that the Elite Four (Venom, Brawl, Mind, Wyrm) and later gyms will need.
 
 | Stretch | Numbers | New Kith | Proposed type focus | Must include |
 | --- | --- | ---: | --- | --- |
@@ -110,14 +110,14 @@ Working rules for every wave:
 - Briefs follow the Wave 2 format: height, two or three hex colours, a pose, and a note that keeps it apart from look-alikes in the roster.
 - Every name is original; check it against existing franchises before it is approved.
 
-## Decisions for Derek
+## Derek's decisions (6 December 2026)
 
-- [ ] Approve Wave 2 (#24–#35) as designed, so its art can go on the wishlist for ChatGPT.
-- [ ] Approve, change or replace the Wave 3 draft (#36–#51).
-- [ ] Put the rare Wyrm line (Fuselet) in Lumen as proposed, or hold the region's main Wyrm line for later.
-- [ ] Agree the type focus for each later stretch, so waves 4 to 8 can be drafted in the same way.
-- [ ] Ask for a Calderon concept now, since story scenes will need it early.
+- Wave 2 (#24–#35): approved as designed; art requested.
+- Wave 3 (#36–#51): approved as drafted; art requested.
+- The rare Wyrm line (Fuselet, Coilwyrm, Tempestrix) stays in the Lumen power works.
+- Later stretches may lean toward a theme, but each must stay a mix of types.
+- Calderon concept: requested now (brief in `docs/KITH_ROSTER.md` section 6).
 
 ## Notes for ChatGPT's review
 
-Useful feedback: designs that look too close to an existing franchise creature, silhouettes that would read alike at 96×96, names that are hard to read or say, and any animal you would swap for a stronger sprite. Do not draw Wave 3 until Derek approves it.
+Useful feedback: designs that look too close to an existing franchise creature, silhouettes that would read alike at 96×96, names that are hard to read or say, and any animal you would swap for a stronger sprite. Waves 2 and 3 and the Calderon concept are approved to draw; the full briefs are in `docs/KITH_ROSTER.md`.
